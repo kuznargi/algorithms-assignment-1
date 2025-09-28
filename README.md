@@ -80,3 +80,6 @@ This section will compare theoretical recurrence results with measured performan
 - All code is implemented in Java using Maven and JUnit5.
 - Metrics are collected in `metrics.csv` for plotting.
 - Benchmarks use JMH for performance validation.
+
+## Detailed Report
+https://drive.google.com/file/d/1NB4xVt-W0Z19VisPBgK7DAzZ-Uja7blM/view?usp=sharing
