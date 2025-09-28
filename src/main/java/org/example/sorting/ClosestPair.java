@@ -29,7 +29,6 @@ public class ClosestPair {
         int mid = lo + (hi - lo) / 2;
         Point midPoint = px[mid];
 
-
         Point[] pyLeft = new Point[mid - lo + 1];
         Point[] pyRight = new Point[hi - mid];
         metrics.incrementAllocations();
@@ -46,7 +45,6 @@ public class ClosestPair {
         double dl = closestUtil(px, pyLeft, lo, mid, metrics);
         double dr = closestUtil(px, pyRight, mid + 1, hi, metrics);
         double d = Math.min(dl, dr);
-
 
         Point[] strip = new Point[n];
         int j = 0;
@@ -65,8 +63,8 @@ public class ClosestPair {
     private static double stripClosest(Point[] strip, int size, double d, MetricsTracker metrics) {
         double min = d;
         for (int i = 0; i < size; i++) {
-            for (int k = i + 1; k < size && (strip[k].y - strip[i].y) < min; k++) { // 7-8 neighbors
-                if (k - i > 7) break; // Classic optimization
+            for (int k = i + 1; k < size && (strip[k].y - strip[i].y) < min; k++) {
+                if (k - i > 7) break;
                 min = Math.min(min, distance(strip[i], strip[k], metrics));
             }
         }

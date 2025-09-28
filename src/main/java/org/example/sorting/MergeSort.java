@@ -31,12 +31,11 @@ public class MergeSort {
 
     private static void merge(int[] a, int[] aux, int lo, int mid, int hi, MetricsTracker metrics) {
         System.arraycopy(a, lo, aux, lo, hi - lo + 1);
-
         int i = lo, j = mid + 1;
         for (int k = lo; k <= hi; k++) {
             if (i > mid) a[k] = aux[j++];
             else if (j > hi) a[k] = aux[i++];
-            else if (less(aux[j], aux[i], metrics)) a[k] = aux[j++];
+            else if (Utils.less(aux[j], aux[i], metrics)) a[k] = aux[j++];
             else a[k] = aux[i++];
         }
     }
@@ -45,16 +44,11 @@ public class MergeSort {
         for (int i = lo + 1; i <= hi; i++) {
             int v = a[i];
             int j = i;
-            while (j > lo && less(v, a[j - 1], metrics)) {
+            while (j > lo && Utils.less(v, a[j - 1], metrics)) {
                 a[j] = a[j - 1];
                 j--;
             }
             a[j] = v;
         }
-    }
-
-    private static boolean less(int v, int w, MetricsTracker metrics) {
-        metrics.incrementComparisons();
-        return v < w;
     }
 }

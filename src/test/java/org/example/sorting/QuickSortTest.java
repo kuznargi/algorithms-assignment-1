@@ -65,11 +65,12 @@ public class QuickSortTest {
     void testRecursionDepthBound() {
         int n = 1000;
         int[] a = new int[n];
-        for (int i = 0; i < n; i++) a[i] = n - i;
+        for (int i = 0; i < n; i++) a[i] = n - i; // Adversarial reverse sorted
         MetricsTracker metrics = new MetricsTracker();
         metrics.start();
         QuickSort.sort(a, metrics);
         int expectedMaxDepth = (int) (2 * Math.floor(Math.log(n) / Math.log(2)) + 1);
-        assertTrue(metrics.getMaxDepth() <= expectedMaxDepth, "Recursion depth should be bounded: " + metrics.getMaxDepth() + " <= " + expectedMaxDepth);
+        assertTrue(metrics.getMaxDepth() <= expectedMaxDepth,
+                "Recursion depth should be bounded: " + metrics.getMaxDepth() + " <= " + expectedMaxDepth);
     }
 }
